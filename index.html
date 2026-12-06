@@ -5,229 +5,255 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Nouvel An — Qui vient ?</title>
-  <meta name="theme-color" content="#0f1024">
+  <meta name="theme-color" content="#ffc93c">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style>
     :root {
-      --bg: #0f1024; --card: #1a1c3a; --card2: #23264a; --line: #33366a;
-      --txt: #f3f1ff; --muted: #a9a6c9; --gold: #f5c451; --gold2: #ffdf8a;
-      --pink: #ff6fa5; --ok: #5ee3a1; --radius: 16px;
+      --bg: #fff8ec; --card: #ffffff; --ink: #2b2140; --muted: #7a7090; --line: #f0e4d0;
+      --coral: #ff6b6b; --sun: #ffc93c; --mint: #2ec4b6; --violet: #7b5cff; --pink: #ff8fc7;
+      --soft-coral: #ffe3e3; --soft-sun: #fff1c7; --soft-mint: #d8f6f2; --soft-violet: #ebe5ff;
+      --radius: 18px; --shadow: 0 6px 20px #e8d6b955;
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--bg); color: var(--txt);
-      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { background: radial-gradient(1200px 500px at 50% -200px, #3a2a6a55, transparent), var(--bg);
-      min-height: 100vh; padding-bottom: 40px; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-    header { text-align: center; padding: 36px 0 18px; }
-    header h1 { margin: 0; font-size: clamp(30px, 7vw, 46px); letter-spacing: -.02em;
-      background: linear-gradient(90deg, var(--gold), var(--pink));
-      -webkit-background-clip: text; background-clip: text; color: transparent; }
-    header p { margin: 8px auto 0; color: var(--muted); max-width: 560px; }
-    header .dates { display: inline-block; margin-top: 12px; padding: 5px 14px; border-radius: 999px;
-      background: #f5c45122; color: var(--gold2); font-weight: 600; font-size: 14px; }
-    nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 16px; justify-content: center; }
-    nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 12px;
-      border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
-    nav a:hover { color: var(--txt); border-color: var(--gold); }
-    .demo { background: #ff6fa522; border: 1px solid #ff6fa566; color: #ffc2d8;
-      padding: 10px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 16px; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center; }
-    .stat b { display: block; font-size: 26px; color: var(--gold2); }
-    .stat span { color: var(--muted); font-size: 13px; }
-    section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 18px; scroll-margin-top: 12px; }
-    section h2 { margin: 0 0 14px; font-size: 19px; }
-    .muted { color: var(--muted); font-size: 14px; }
-    /* Lieu */
-    .lieu { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-    .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
-    .map { width: 100%; height: 100%; min-height: 220px; border: 0; border-radius: 12px; }
-    .lieu .meta p { margin: 0 0 6px; }
-    .lieu a { color: var(--gold2); }
-    .lightbox { position: fixed; inset: 0; background: #000d; display: flex; align-items: center; justify-content: center; z-index: 9; }
-    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 10px; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.45 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    button { font: inherit; cursor: pointer; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 14px 50px; }
+
+    /* En-tête festif */
+    header { position: relative; overflow: hidden; text-align: center; padding: 40px 16px 30px;
+      background: linear-gradient(135deg, #ffd56b 0%, #ff9a8b 45%, #c49bff 100%); color: #fff; }
+    header h1 { margin: 0; font-size: clamp(32px, 8vw, 56px); font-weight: 900; letter-spacing: -.02em;
+      text-shadow: 0 3px 0 #0000001a; }
+    header p { margin: 8px auto 0; max-width: 560px; font-weight: 600; opacity: .95; }
+    .dates { display: inline-block; margin-top: 14px; padding: 6px 16px; border-radius: 999px;
+      background: #ffffffd9; color: var(--ink); font-weight: 800; font-size: 14px; }
+    .countdown { margin-top: 10px; font-weight: 800; font-size: 15px; }
+    .confetti { position: absolute; width: 10px; height: 16px; top: -20px; border-radius: 3px; opacity: .9;
+      animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(420px) rotate(540deg); } }
+    @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+    /* Barre "Tu es" */
+    .me { position: sticky; top: 0; z-index: 5; background: #fff8ecee; backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line); }
+    .me .in { max-width: 980px; margin: 0 auto; padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .me label { font-weight: 800; }
+    .me select, .me input { font: inherit; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink); }
+    .me select:focus, .me input:focus { outline: none; border-color: var(--violet); }
+    .hint { font-size: 13px; color: var(--muted); }
+    .btn { border: 0; border-radius: 12px; padding: 9px 16px; font-weight: 800; }
+    .btn.main { background: var(--violet); color: #fff; }
+    .btn.light { background: var(--soft-violet); color: var(--violet); }
+    .btn.sm { padding: 5px 11px; font-size: 13px; border-radius: 10px; }
+
+    /* Onglets */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 12px; }
+    .tab { border: 0; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 999px; font-weight: 800;
+      box-shadow: var(--shadow); white-space: nowrap; }
+    .tab.on { background: var(--ink); color: #fff; }
+    .panel { display: none; } .panel.on { display: block; }
+
+    .demo { background: var(--soft-coral); color: #b03a3a; padding: 10px 14px; border-radius: 12px; font-size: 14px; margin: 12px 0 0; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { border-radius: var(--radius); padding: 14px 10px; text-align: center; }
+    .stat b { display: block; font-size: 28px; font-weight: 900; }
+    .stat span { font-size: 13px; font-weight: 700; opacity: .8; }
+    .s1 { background: var(--soft-sun); } .s2 { background: var(--soft-coral); } .s3 { background: var(--soft-mint); } .s4 { background: var(--soft-violet); }
+
+    .card { background: var(--card); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .card h2 { margin: 0 0 4px; font-size: 21px; font-weight: 900; }
+    .card .sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+    /* Grille de présence */
+    .gridwrap { overflow-x: auto; }
+    table.grid { border-collapse: separate; border-spacing: 4px; min-width: 100%; }
+    .grid th { font-size: 12px; font-weight: 800; color: var(--muted); padding: 4px; text-align: center; white-space: nowrap; }
+    .grid th.nm { text-align: left; }
+    .grid td { text-align: center; padding: 0; }
+    .grid td.nm { text-align: left; font-weight: 800; padding: 4px 8px; white-space: nowrap; border-radius: 12px; }
+    .grid tr.mine td.nm { background: var(--soft-violet); color: var(--violet); }
+    .cell { width: 100%; min-width: 46px; height: 40px; border: 2px dashed #e7dcc8; background: #fffdf8; border-radius: 12px; font-size: 18px; transition: transform .1s; }
+    .cell:hover:not(:disabled) { transform: scale(1.06); }
+    .cell.yes { border: 0; background: var(--mint); color: #fff; }
+    .cell.opt.yes { background: var(--sun); color: var(--ink); }
+    .cell.warn.yes { background: var(--coral); color: #fff; }
+    .cell.paid { border: 0; background: var(--mint); color: #fff; }
+    .cell.topay { border: 0; background: var(--soft-sun); }
+    .cell:disabled { cursor: default; opacity: .9; }
+    .grid tfoot td { font-size: 12px; font-weight: 800; color: var(--muted); padding-top: 6px; }
+    .grid tfoot .ok { color: #179e92; } .grid tfoot .ko { color: var(--coral); }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    /* Planning */
+    .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .day { border-radius: var(--radius); padding: 14px; background: var(--bg); border: 2px solid var(--line); }
+    .day.nye { background: linear-gradient(160deg, #fff1c7, #ffe3f1); border-color: #ffd36b; }
+    .day h3 { margin: 0 0 2px; font-size: 17px; font-weight: 900; }
+    .day .pres { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .slot { background: #fff; border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+    .slot .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .slot .t { font-weight: 800; white-space: nowrap; }
+    .who { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .chip { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--soft-mint); color: #127a70; }
+    .chip.me { background: var(--violet); color: #fff; }
+    .none { font-size: 12px; color: var(--muted); }
+    .vote { border: 2px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 11px; font-weight: 800; font-size: 13px; white-space: nowrap; }
+    .vote.on { background: var(--coral); border-color: var(--coral); color: #fff; }
+    .vote.go.on { background: var(--mint); border-color: var(--mint); }
+    .act { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px dashed var(--line); }
+    .act:first-child { border-top: 0; }
+    .act .l { font-size: 14px; font-weight: 700; }
+    .act .l small { display: block; color: var(--muted); font-weight: 600; }
+    .add { display: flex; gap: 6px; margin-top: 8px; }
+    .add input, .add select { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+    .add input:focus { outline: none; border-color: var(--violet); }
+    .x { border: 0; background: none; color: var(--muted); font-size: 14px; padding: 2px 4px; }
+
+    /* Je ramène */
+    .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .cat { border-radius: var(--radius); padding: 14px; }
+    .cat:nth-child(4n+1) { background: var(--soft-sun); } .cat:nth-child(4n+2) { background: var(--soft-coral); }
+    .cat:nth-child(4n+3) { background: var(--soft-mint); } .cat:nth-child(4n+4) { background: var(--soft-violet); }
+    .cat h3 { margin: 0 0 8px; font-size: 16px; font-weight: 900; }
+    .item { background: #fff; border-radius: 12px; padding: 9px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .item .l { font-weight: 700; font-size: 14px; }
+
     /* Infos */
+    .lieu { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .map { width: 100%; height: 100%; min-height: 300px; border: 0; border-radius: 14px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; cursor: zoom-in; }
+    .lieu a { color: var(--violet); font-weight: 800; }
     .infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    .info { background: var(--card2); border-radius: 12px; padding: 14px; }
-    .info .ic { font-size: 24px; }
-    .info h3 { margin: 4px 0; font-size: 15px; color: var(--gold2); }
-    .info p { margin: 0; font-size: 14px; color: #d8d5f0; }
+    .info { border-radius: 14px; padding: 14px; }
+    .info:nth-child(4n+1) { background: var(--soft-sun); } .info:nth-child(4n+2) { background: var(--soft-mint); }
+    .info:nth-child(4n+3) { background: var(--soft-violet); } .info:nth-child(4n+4) { background: var(--soft-coral); }
+    .info .ic { font-size: 26px; } .info h3 { margin: 4px 0; font-size: 15px; font-weight: 900; } .info p { margin: 0; font-size: 14px; }
     .consignes { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .consignes li { background: var(--card2); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
-    .consignes li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
-    .bar { height: 10px; background: var(--card2); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
-    .bar > div { height: 100%; background: linear-gradient(90deg, var(--ok), var(--gold)); width: 0; transition: width .4s; }
-    .price { font-size: 30px; font-weight: 700; color: var(--gold2); }
-    /* Nuits */
-    .nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-    .night { background: var(--card2); border-radius: 12px; padding: 12px; }
-    .night h3 { margin: 0; font-size: 15px; color: var(--gold2); }
-    .night .count { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
-    .who { display: flex; flex-wrap: wrap; gap: 4px; }
-    .chip { display: inline-flex; align-items: center; gap: 5px; background: #ffffff14; border-radius: 999px; padding: 2px 9px 2px 2px; font-size: 13px; }
-    .bed { font-size: 12px; margin-top: 8px; } .bed.low { color: #ffb37a; } .bed.okk { color: var(--ok); }
-    .av { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center;
-      font-size: 11px; font-weight: 700; color: #1a1300; object-fit: cover; flex: none; }
-    .av.lg { width: 42px; height: 42px; font-size: 16px; }
-    /* Formulaire */
-    form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    form .full { grid-column: 1 / -1; }
-    label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: var(--muted); }
-    label.check { flex-direction: row; align-items: center; gap: 10px; color: var(--txt); background: var(--bg);
-      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
-    label.check input { width: 18px; height: 18px; accent-color: var(--gold); }
-    input, select, textarea { font: inherit; color: var(--txt); background: var(--bg);
-      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
-    textarea { resize: vertical; min-height: 44px; }
-    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 11px 18px; cursor: pointer; }
-    .primary { background: linear-gradient(90deg, var(--gold), #ffb35c); color: #2a1a00; }
-    .ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
-    .err { color: #ff9a9a; font-size: 14px; }
-    /* Liste */
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .row { background: var(--card2); border-radius: 12px; padding: 12px 14px; display: grid;
-      grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: start; }
-    .row .av { grid-row: 1 / span 4; }
-    .row .name { font-weight: 600; }
-    .row .meta { color: var(--muted); font-size: 14px; grid-column: 2; }
-    .row .tools { grid-row: 1 / span 4; grid-column: 3; display: flex; gap: 6px; }
-    .row .tools button { padding: 6px 10px; font-size: 13px; }
-    .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; margin: 2px 4px 0 0; background: #ffffff12; }
-    .tag.ok { background: #5ee3a122; color: var(--ok); } .tag.warn { background: #ffb37a22; color: #ffb37a; }
-    .empty { color: var(--muted); text-align: center; padding: 10px; }
-    .bringlist { margin: 0; padding-left: 18px; } .bringlist li { margin: 3px 0; } .bringlist em { color: var(--muted); font-style: normal; }
-    @media (max-width: 640px) {
-      form, .lieu { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      nav { justify-content: flex-start; }
-    }
+    .consignes li { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-weight: 600; }
+    .consignes li::before { content: "✔ "; color: var(--mint); font-weight: 900; }
+    .bar { height: 14px; background: var(--soft-sun); border-radius: 999px; overflow: hidden; margin: 10px 0 6px; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--mint), var(--sun)); width: 0; transition: width .4s; }
+    .price { font-size: 32px; font-weight: 900; color: var(--coral); }
+    .lightbox { position: fixed; inset: 0; background: #000c; display: flex; align-items: center; justify-content: center; z-index: 9; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 12px; }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; z-index: 10; }
+
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } .lieu { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1 id="titre">Nouvel An</h1>
-      <p id="sousTitre"></p>
-      <div class="dates" id="dates"></div>
-    </header>
+  <header id="hero">
+    <h1 id="titre">Nouvel An</h1>
+    <p id="sousTitre"></p>
+    <div class="dates" id="dates"></div>
+    <div class="countdown" id="countdown"></div>
+  </header>
 
-    <nav>
-      <a href="#inscription">S'inscrire</a>
-      <a href="#lieu">Le lieu</a>
-      <a href="#infos">Infos</a>
-      <a href="#nuits">Qui dort là</a>
-      <a href="#boissons">Boissons</a>
-      <a href="#inscrits">Inscrits</a>
+  <div class="me">
+    <div class="in">
+      <label for="meSel">👋 Tu es :</label>
+      <select id="meSel"></select>
+      <span id="newBox" hidden>
+        <input id="newName" maxlength="40" placeholder="Ton prénom (ou « Julie & Max »)">
+        <button class="btn main" id="newOk">C'est moi !</button>
+      </span>
+      <span class="hint" id="meHint">Choisis ton prénom, puis clique directement sur les cases pour répondre.</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="demo" class="demo" hidden>Mode démo : Supabase n'est pas encore configuré, les réponses restent sur ce navigateur.</div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-tab="qui">🙋 Qui vient</button>
+      <button class="tab" data-tab="planning">📅 Planning</button>
+      <button class="tab" data-tab="ramene">🎁 Je ramène</button>
+      <button class="tab" data-tab="infos">📍 Lieu & infos</button>
     </nav>
 
-    <div id="demo" class="demo" hidden>Mode démo : Supabase n'est pas encore configuré, les inscriptions restent sur ce navigateur.</div>
-
-    <div class="stats">
-      <div class="stat"><b id="sPers">0</b><span>personnes</span></div>
-      <div class="stat"><b id="sMax">0</b><span>max. un même soir</span></div>
-      <div class="stat"><b id="sBeds">0</b><span>couchages apportés</span></div>
-      <div class="stat"><b id="sNav">0</b><span>à récupérer (gare…)</span></div>
-    </div>
-
-    <section id="inscription">
-      <h2 id="formTitre">Je m'inscris</h2>
-      <form id="form" autocomplete="off">
-        <label class="full">Prénom (ou « Julie & Max »)
-          <input name="nom" required maxlength="60" placeholder="Ton prénom">
-        </label>
-        <label>J'arrive le
-          <select name="arrivee" required></select>
-        </label>
-        <label>Je repars le
-          <select name="depart" required></select>
-        </label>
-        <label>Nombre de personnes
-          <input name="nb_personnes" type="number" min="1" max="10" value="1" required>
-        </label>
-        <label>Je viens avec
-          <select name="couchages">
-            <option value="0">Pas de matelas</option>
-            <option value="1">Un matelas 1 place</option>
-            <option value="2">Un matelas 2 places</option>
-            <option value="3">Plusieurs matelas (3 places)</option>
-            <option value="4">Plusieurs matelas (4 places)</option>
-          </select>
-        </label>
-        <label class="check"><input type="checkbox" name="duvet"> Je viens avec duvet / oreiller</label>
-        <label class="check"><input type="checkbox" name="navette"> J'ai besoin qu'on vienne me chercher (gare, covoit')</label>
-        <label class="full">Cagnotte boissons
-          <select name="boissons">
-            <option value="a_payer">Je participe, pas encore payé</option>
-            <option value="paye">Je participe, c'est payé ✅</option>
-            <option value="non">Je ne participe pas</option>
-          </select>
-        </label>
-        <label class="full">Ce que je ramène
-          <textarea name="apporte" maxlength="300" placeholder="Jeux de société, raclette, enceinte, gâteau…"></textarea>
-        </label>
-        <label class="full">Un mot (optionnel)
-          <input name="note" maxlength="300" placeholder="Allergies, heure d'arrivée, places dispo dans ta voiture…">
-        </label>
-        <div class="full actions">
-          <button class="primary" type="submit" id="submit">Valider</button>
-          <button class="ghost" type="button" id="cancel" hidden>Annuler</button>
-          <span class="err" id="err"></span>
+    <!-- QUI VIENT -->
+    <section class="panel on" id="p-qui">
+      <div class="stats">
+        <div class="stat s1"><b id="sPers">0</b><span>inscrits</span></div>
+        <div class="stat s2"><b id="sMax">0</b><span>au max. un soir</span></div>
+        <div class="stat s3"><b id="sBeds">0</b><span>places de matelas</span></div>
+        <div class="stat s4"><b id="sNav">0</b><span>à aller chercher</span></div>
+      </div>
+      <div class="card">
+        <h2>Qui dort là, et quand ?</h2>
+        <p class="sub">Clique sur les cases de ta ligne : les nuits où tu es là, ton matelas, ton duvet…</p>
+        <div class="gridwrap"><table class="grid" id="grid"></table></div>
+        <div class="legend">
+          <span>🌙 présent ce soir-là</span><span>🛏️ places de matelas apportées (clique pour changer)</span>
+          <span>🧸 duvet/oreiller</span><span>🚗 besoin qu'on vienne te chercher</span>
+          <span>🍷 cagnotte : ⏳ à payer · ✅ payé · ✖ ne participe pas</span><span>👥 nb de personnes</span>
         </div>
-      </form>
+      </div>
+      <div class="card" id="noteCard" hidden>
+        <h2>Un petit mot ?</h2>
+        <p class="sub">Heure d'arrivée, allergies, places dans ta voiture…</p>
+        <div class="add"><input id="noteIn" maxlength="200" placeholder="Ex. j'arrive vers 18h en train à Moulins"><button class="btn main sm" id="noteOk">Enregistrer</button></div>
+      </div>
+      <div class="card" id="notesList" hidden></div>
     </section>
 
-    <section id="lieu">
-      <h2>Le lieu</h2>
-      <div class="lieu">
-        <div>
-          <div class="gallery" id="gallery"></div>
-          <div class="meta" id="lieuMeta"></div>
-        </div>
-        <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte"></iframe>
+    <!-- PLANNING -->
+    <section class="panel" id="p-planning">
+      <div class="card">
+        <h2>Le planning</h2>
+        <p class="sub">Clique sur « Je m'en occupe » pour un repas, et sur ❤️ pour les activités qui te tentent. Tu peux aussi en proposer.</p>
+        <div class="days" id="days"></div>
+      </div>
+      <div class="card">
+        <h2>Activités, quand on veut</h2>
+        <p class="sub">Les idées sans date précise. Vote ou propose la tienne !</p>
+        <div id="actFree"></div>
+        <div class="add"><input id="actFreeIn" maxlength="80" placeholder="Proposer une activité…"><button class="btn main sm" id="actFreeOk">Proposer</button></div>
       </div>
     </section>
 
-    <section id="infos">
-      <h2>Infos pratiques</h2>
-      <div class="infos" id="infosList"></div>
+    <!-- JE RAMÈNE -->
+    <section class="panel" id="p-ramene">
+      <div class="card">
+        <h2>Qui ramène quoi ?</h2>
+        <p class="sub">Clique sur « Je ramène » pour te positionner. Rien ne te convient ? Ajoute ta propre ligne.</p>
+        <div class="cats" id="cats"></div>
+        <div class="add" style="margin-top:14px">
+          <input id="appIn" maxlength="80" placeholder="Autre chose à ramener…">
+          <select id="appCat"></select>
+          <button class="btn main sm" id="appOk">Ajouter</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🍷 Cagnotte boissons</h2>
+        <div class="price" id="bPrix"></div>
+        <p class="sub" id="bDetail"></p>
+        <div class="bar"><div id="bBar"></div></div>
+        <p class="sub" id="bStatus"></p>
+        <p class="sub" id="bPaiement"></p>
+      </div>
     </section>
 
-    <section>
-      <h2>Consignes</h2>
-      <ul class="consignes" id="consignes"></ul>
-    </section>
-
-    <section id="nuits">
-      <h2>Qui dort là, soir par soir</h2>
-      <div class="nights" id="nights"></div>
-    </section>
-
-    <section id="boissons">
-      <h2>Cagnotte boissons</h2>
-      <div class="price" id="bPrix"></div>
-      <p class="muted" id="bDetail"></p>
-      <div class="bar"><div id="bBar"></div></div>
-      <p class="muted" id="bStatus"></p>
-      <p class="muted" id="bPaiement"></p>
-    </section>
-
-    <section>
-      <h2>Ce que chacun ramène</h2>
-      <ul class="bringlist" id="bring"></ul>
-    </section>
-
-    <section id="inscrits">
-      <h2>Les inscrits</h2>
-      <div class="list" id="list"></div>
+    <!-- INFOS -->
+    <section class="panel" id="p-infos">
+      <div class="card">
+        <h2>Le lieu</h2>
+        <div class="lieu">
+          <div>
+            <div class="gallery" id="gallery"></div>
+            <div id="lieuMeta"></div>
+          </div>
+          <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Vue satellite"></iframe>
+        </div>
+      </div>
+      <div class="card"><h2>Infos pratiques</h2><div class="infos" id="infosList" style="margin-top:12px"></div></div>
+      <div class="card"><h2>Consignes</h2><ul class="consignes" id="consignes" style="margin-top:12px"></ul></div>
     </section>
   </div>
 
