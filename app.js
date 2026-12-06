@@ -89,6 +89,14 @@
   function voteBtn(it, label, cls) {
     const on = it.qui.includes(me);
     const b = el("button", "vote " + (cls || "") + (on ? " on" : ""), label(on, it.qui.length));
+    // Ajouter un tooltip descriptif selon le type d'item
+    if (it.type === "repas") {
+      b.title = "Clique pour indiquer que tu peux préparer ce repas";
+    } else if (it.type === "activite") {
+      b.title = "Clique pour montrer ton intérêt pour cette activité";
+    } else if (it.type === "apport") {
+      b.title = "Clique pour indiquer que tu apportes ça";
+    }
     b.onclick = () => { if (needMe()) return; act(() => api.toggle(it, me)); };
     return b;
   }
