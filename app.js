@@ -101,12 +101,11 @@
   // ---------- Barre « Tu es » ----------
   function renderMe() {
     const s = $("meSel"); s.replaceChildren();
-    s.append(new Option("— choisis ton prénom —", ""));
+    s.append(new Option("— Choisis ou ajoute ton nom —", ""));
     people.forEach((p) => s.append(new Option(p.nom, p.nom)));
-    s.append(new Option("➕ Je ne suis pas dans la liste", "__new"));
+    s.append(new Option("➕ Nouveau nom", "__new"));
     if (me && !people.some((p) => p.nom === me)) me = "";
     s.value = me;
-    $("meHint").textContent = me ? "Salut " + me + " ! Clique directement sur les cases pour répondre." : "Choisis ton prénom, puis clique directement sur les cases pour répondre.";
     $("newBox").hidden = s.value !== "__new";
   }
   $("meSel").onchange = (e) => {
@@ -121,7 +120,7 @@
     me = nom; localStorage.setItem("na-me", me);
     $("newName").value = "";
     await act(() => api.addPerson(nom));
-    toast("Bienvenue " + nom + " 🎉 Coche tes nuits !");
+    toast("Bienvenue " + nom + " 🎉");
   }
   $("newOk").onclick = addMe;
   $("newName").onkeydown = (e) => { if (e.key === "Enter") addMe(); };
@@ -131,12 +130,21 @@
     const N = C.NUITS;
     const parNuit = N.map((n) => people.filter((p) => p.nuits.includes(n)).reduce((s, p) => s + p.nb_personnes, 0));
     const litsNuit = N.map((n) => people.filter((p) => p.nuits.includes(n)).reduce((s, p) => s + p.couchages, 0));
-    $("sPers").textContent = people.reduce((s, p) => s + p.nb_personnes, 0);
-    $("sMax").textContent = Math.max(0, ...parNuit);
-    $("sBeds").textContent = people.reduce((s, p) => s + p.couchages, 0);
-    $("sNav").textContent = people.filter((p) => p.navette).length;
 
-    const g = $("grid"); g.replaceChildren();
+    // Stats
+    const stats = $("stats");
+    if (stats) {
+      stats.replaceChildren();
+      const s1 = el("div", "stat"); s1.append(el("b", null, people.reduce((s, p) => s + p.nb_personnes, 0)), el("span", null, "Personnes"));
+      const s2 = el("div", "stat"); s2.append(el("b", null, Math.max(0, ...parNuit)), el("span", null, "Max une nuit"));
+      const s3 = el("div", "stat"); s3.append(el("b", null, people.reduce((s, p) => s + p.couchages, 0)), el("span", null, "Matelas"));
+      const s4 = el("div", "stat"); s4.append(el("b", null, people.filter((p) => p.navette).length), el("span", null, "Navettes"));
+      stats.append(s1, s2, s3, s4);
+    }
+
+    // Grille
+    const g = $("grid"); if (!g) return;
+    g.replaceChildren();
     const th = el("thead"); const hr = el("tr");
     hr.append(el("th", "nm", ""));
     N.forEach((n) => hr.append(el("th", null, "🌙 " + court(n))));
@@ -145,7 +153,7 @@
 
     const tb = el("tbody");
     if (!people.length) {
-      const tr = el("tr"); const td = el("td", "nm", "Personne encore — sois le premier en choisissant « Je ne suis pas dans la liste » 👆");
+      const tr = el("tr"); const td = el("td", "nm", "Personne encore — sois le premier en choisissant « Nouveau nom » 👆");
       td.colSpan = N.length + 6; tr.append(td); tb.append(tr);
     }
     people.forEach((p) => {
@@ -171,16 +179,16 @@
         }, "Nuit du " + long(n)));
       });
       tr.append(cell(p.nb_personnes > 1 ? "×" + p.nb_personnes : "1", p.nb_personnes > 1 ? "opt yes" : "",
-        () => act(() => api.patchPerson(p.nom, { nb_personnes: p.nb_personnes >= 6 ? 1 : p.nb_personnes + 1 })), "Nombre de personnes (clique pour changer)"));
+        () => act(() => api.patchPerson(p.nom, { nb_personnes: p.nb_personnes >= 6 ? 1 : p.nb_personnes + 1 })), "Nombre de personnes"));
       tr.append(cell(p.couchages ? p.couchages + " pl." : "", p.couchages ? "opt yes" : "",
-        () => act(() => api.patchPerson(p.nom, { couchages: (p.couchages + 1) % 5 })), "Places de matelas apportées : clique pour 0 → 1 → 2 → 3 → 4"));
+        () => act(() => api.patchPerson(p.nom, { couchages: (p.couchages + 1) % 5 })), "Places de matelas"));
       tr.append(cell(p.duvet ? "🧸" : "", p.duvet ? "opt yes" : "",
-        () => act(() => api.patchPerson(p.nom, { duvet: !p.duvet })), "Duvet / oreiller"));
+        () => act(() => api.patchPerson(p.nom, { duvet: !p.duvet })), "Duvet personnel"));
       tr.append(cell(p.navette ? "🚗" : "", p.navette ? "warn yes" : "",
-        () => act(() => api.patchPerson(p.nom, { navette: !p.navette })), "Besoin qu'on vienne me chercher"));
+        () => act(() => api.patchPerson(p.nom, { navette: !p.navette })), "Besoin de navette"));
       const bo = { a_payer: ["⏳", "topay"], paye: ["✅", "paid"], non: ["✖", ""] }[p.boissons];
       const next = { a_payer: "paye", paye: "non", non: "a_payer" }[p.boissons];
-      tr.append(cell(bo[0], bo[1], () => act(() => api.patchPerson(p.nom, { boissons: next })), "Cagnotte boissons : à payer → payé → ne participe pas"));
+      tr.append(cell(bo[0], bo[1], () => act(() => api.patchPerson(p.nom, { boissons: next })), "Cagnotte : à payer → payé → non"));
       tb.append(tr);
     });
     g.append(tb);
@@ -197,18 +205,19 @@
       tf.append(r); g.append(tf);
     }
 
-    // Petit mot
+    // Notes
     const mineP = people.find((p) => p.nom === me);
-    $("noteCard").hidden = !mineP;
-    if (mineP && document.activeElement !== $("noteIn")) $("noteIn").value = mineP.note || "";
+    const nc = $("noteCard");
+    if (nc) { nc.hidden = !mineP; if (mineP && document.activeElement !== $("noteIn")) $("noteIn").value = mineP.note || ""; }
     const notes = people.filter((p) => p.note);
-    const nl = $("notesList"); nl.replaceChildren(); nl.hidden = !notes.length;
-    if (notes.length) {
-      nl.append(el("h2", null, "💬 Les petits mots"));
-      notes.forEach((p) => { const r = el("div", "act"); r.append(el("div", "l", p.nom + " : " + p.note)); nl.append(r); });
+    const nl = $("notesList"); if (nl) { nl.replaceChildren(); nl.hidden = !notes.length;
+      if (notes.length) {
+        notes.forEach((p) => { const r = el("div", "noteline"); r.append(el("b", null, p.nom)); r.append(document.createTextNode(p.note)); nl.append(r); });
+      }
     }
   }
-  $("noteOk").onclick = () => { if (needMe()) return; act(() => api.patchPerson(me, { note: $("noteIn").value.trim() || null })).then(() => toast("Noté ✍️")); };
+  const noteOk = $("noteOk");
+  if (noteOk) noteOk.onclick = () => { if (needMe()) return; act(() => api.patchPerson(me, { note: $("noteIn").value.trim() || null })).then(() => toast("Noté ✍️")); };
 
   // ---------- Planning ----------
   function activitesDe(jour) {
@@ -219,7 +228,7 @@
     const l = el("div", "l", it.titre);
     if (it.qui.length) l.append(el("small", null, it.qui.join(", ")));
     r.append(l);
-    const right = el("div"); right.style.display = "flex"; right.style.gap = "4px"; right.style.alignItems = "center";
+    const right = el("div"); right.style.display = "flex"; right.style.gap = "8px"; right.style.alignItems = "center";
     right.append(voteBtn(it, (on, n) => (on ? "❤️ " : "🤍 ") + n));
     const x = delBtn(it); if (x) right.append(x);
     r.append(right);
@@ -232,12 +241,13 @@
     act(() => api.toggle({ cle: "act:" + (jour || "") + ":" + uid(), type: "activite", jour, titre }, me));
   }
   function renderPlanning() {
-    const box = $("days"); box.replaceChildren();
+    const box = $("days"); if (!box) return;
+    box.replaceChildren();
     JOURS.forEach((j) => {
       const day = el("div", "day" + (j.endsWith("12-31") ? " nye" : ""));
       day.append(el("h3", null, long(j).replace(/^./, (c) => c.toUpperCase())));
       const pres = people.filter((p) => p.nuits.includes(j)).reduce((s, p) => s + p.nb_personnes, 0);
-      day.append(el("div", "pres", C.NUITS.includes(j) ? "🌙 " + plur(pres, "personne") + " sur place ce soir" : "Jour du départ"));
+      day.append(el("div", "pres", C.NUITS.includes(j) ? "🌙 " + plur(pres, "personne") + " sur place" : "Jour du départ"));
       C.REPAS[j].forEach((slot) => {
         const it = itemFor({ cle: "repas:" + j + ":" + slot, type: "repas", jour: j, titre: slot, seed: true });
         const s = el("div", "slot"); const top = el("div", "top");
@@ -254,22 +264,24 @@
       box.append(day);
     });
 
-    // Activités libres = suggestions + propositions sans date
+    // Activités libres
     const seeds = (C.ACTIVITES || []).map((t) => itemFor({ cle: "act::" + t, type: "activite", jour: null, titre: t, seed: true }));
     const custom = activitesDe(null).filter((i) => !seeds.some((s) => s.cle === i.cle));
     const all = [...seeds, ...custom].sort((a, b) => b.qui.length - a.qui.length);
-    const f = $("actFree"); f.replaceChildren();
+    const f = $("actFree"); if (!f) return;
+    f.replaceChildren();
     all.forEach((it) => f.append(actRow(it)));
   }
-  $("actFreeOk").onclick = () => addActivity(null, $("actFreeIn"));
-  $("actFreeIn").onkeydown = (e) => { if (e.key === "Enter") addActivity(null, $("actFreeIn")); };
+  const actFreeOk = $("actFreeOk");
+  if (actFreeOk) actFreeOk.onclick = () => addActivity(null, $("actFreeIn"));
+  const actFreeIn = $("actFreeIn");
+  if (actFreeIn) actFreeIn.onkeydown = (e) => { if (e.key === "Enter") addActivity(null, $("actFreeIn")); };
 
   // ---------- Je ramène ----------
   const CATS = Object.keys(C.APPORTS);
   function renderRamene() {
-    const box = $("cats"); box.replaceChildren();
-    const sel = $("appCat");
-    if (!sel.options.length) CATS.forEach((c) => sel.append(new Option(c, c)));
+    const box = $("cats"); if (!box) return;
+    box.replaceChildren();
     CATS.forEach((cat) => {
       const seeds = C.APPORTS[cat].map((t) => itemFor({ cle: "apport:" + cat + ":" + t, type: "apport", categorie: cat, titre: t, seed: true }));
       const custom = Object.values(items).filter((i) => i.type === "apport" && i.categorie === cat && !seeds.some((s) => s.cle === i.cle));
@@ -290,68 +302,51 @@
     const part = people.filter((p) => p.boissons !== "non");
     const nPart = part.reduce((s, p) => s + p.nb_personnes, 0);
     const nPaye = part.filter((p) => p.boissons === "paye").reduce((s, p) => s + p.nb_personnes, 0);
-    $("bPrix").textContent = B.montant + " € / personne";
-    $("bDetail").textContent = B.detail;
-    $("bPaiement").textContent = B.paiement + " Une fois payé, clique sur ⏳ dans ta ligne (onglet Qui vient) pour passer à ✅.";
-    $("bBar").style.width = nPart ? (100 * nPaye / nPart) + "%" : "0";
-    $("bStatus").textContent = nPart ? `${nPaye} / ${nPart} parts payées (${nPaye * B.montant} € sur ${nPart * B.montant} €)` : "Personne inscrit pour l'instant";
+    const bp = $("bPrice"); if (bp) bp.textContent = B.montant + " €/pers.";
+    const bd = $("bDetail"); if (bd) bd.textContent = B.detail;
+    const bpa = $("bPaiement"); if (bpa) bpa.textContent = "Envoyer à Alexis par Wero ou virement. Puis clique sur ⏳ dans ta ligne (Qui vient) pour passer à ✅.";
+    const bba = $("bBar"); if (bba) bba.style.width = nPart ? (100 * nPaye / nPart) + "%" : "0";
+    const bs = $("bStatus"); if (bs) bs.textContent = nPart ? `${nPaye} / ${nPart} parts payées (${nPaye * B.montant} € sur ${nPart * B.montant} €)` : "Personne inscrit pour l'instant";
   }
-  function addApport() {
-    if (needMe()) return;
-    const t = $("appIn").value.trim().slice(0, 80); if (!t) return;
-    $("appIn").value = "";
-    act(() => api.toggle({ cle: "apport:" + uid(), type: "apport", categorie: $("appCat").value, titre: t }, me));
-  }
-  $("appOk").onclick = addApport;
-  $("appIn").onkeydown = (e) => { if (e.key === "Enter") addApport(); };
 
   // ---------- Infos (statique) ----------
   function renderStatic() {
-    document.title = C.TITRE + " — Qui vient ?";
-    $("titre").textContent = C.TITRE;
-    $("sousTitre").textContent = C.SOUS_TITRE;
-    $("dates").textContent = "Du " + long(JOURS[0]) + " au " + long(JOURS[JOURS.length - 1]);
+    document.title = C.TITRE;
+    const titre = $("titre"); if (titre) titre.textContent = C.TITRE;
+    const st = $("sous-titre"); if (st) st.textContent = C.SOUS_TITRE;
+    const dspan = $("datesSpan"); if (dspan) dspan.textContent = "Du " + long(JOURS[0]) + " au " + long(JOURS[JOURS.length - 1]);
     const jours = Math.ceil((d(JOURS[0]) - new Date()) / 864e5);
-    $("countdown").textContent = jours > 1 ? "⏳ Encore " + jours + " jours !" : jours >= 0 ? "🎉 C'est maintenant !" : "";
-
-    // Confettis
-    const cols = ["#fff", "#ffc93c", "#ff6b6b", "#2ec4b6", "#7b5cff", "#ff8fc7"];
-    for (let i = 0; i < 28; i++) {
-      const c = el("span", "confetti");
-      c.style.left = Math.random() * 100 + "%";
-      c.style.background = cols[i % cols.length];
-      c.style.animationDuration = 4 + Math.random() * 5 + "s";
-      c.style.animationDelay = -Math.random() * 8 + "s";
-      $("hero").append(c);
-    }
+    const cd = $("countdown"); if (cd) cd.textContent = jours > 1 ? "⏳ Encore " + jours + " jours !" : jours >= 0 ? "🎉 C'est maintenant !" : "";
 
     const L = C.LIEU;
     const gal = $("gallery");
-    (L.photos || []).forEach((src) => {
-      const img = el("img"); img.src = src; img.alt = "Photo du lieu"; img.loading = "lazy";
-      img.onclick = () => { const lb = el("div", "lightbox"); const b = el("img"); b.src = src; lb.append(b); lb.onclick = () => lb.remove(); document.body.append(lb); };
-      gal.append(img);
-    });
-    gal.hidden = !(L.photos || []).length;
-    const m = $("lieuMeta");
-    m.append(el("p", null, "📍 " + L.nom), el("p", "sub", L.hotes));
-    const a1 = el("a", null, "🗺️ Itinéraire Google Maps"); a1.href = `https://www.google.com/maps/dir/?api=1&destination=${L.lat},${L.lng}`;
-    const a2 = el("a", null, "🌍 Voir en 3D sur Google Earth"); a2.href = `https://earth.google.com/web/@${L.lat},${L.lng},300a,1200d,35y,0h,45t,0r`;
-    [a1, a2].forEach((a) => { a.target = "_blank"; a.rel = "noopener"; const p = el("p"); p.append(a); m.append(p); });
-    $("map").src = `https://maps.google.com/maps?q=${L.lat},${L.lng}&t=k&z=16&output=embed`;
+    if (gal) {
+      gal.replaceChildren();
+      (L.photos || []).forEach((src) => {
+        const img = el("img"); img.src = src; img.alt = "Photo du lieu"; img.loading = "lazy";
+        img.onclick = () => { const lb = el("div", "lightbox"); const b = el("img"); b.src = src; lb.append(b); lb.onclick = () => lb.remove(); document.body.append(lb); };
+        gal.append(img);
+      });
+      gal.hidden = !(L.photos || []).length;
+    }
+    const m = $("lieuMeta"); if (m) {
+      m.replaceChildren();
+      m.append(el("p", null, "📍 " + L.nom), el("p", null, L.hotes));
+      const a1 = el("a", null, "🗺️ Itinéraire Google"); a1.href = `https://www.google.com/maps/dir/?api=1&destination=${L.lat},${L.lng}`; a1.target = "_blank"; a1.rel = "noopener";
+      const a2 = el("a", null, "🌍 Voir en 3D Google Earth"); a2.href = `https://earth.google.com/web/@${L.lat},${L.lng},300a,1200d,35y,0h,45t,0r`; a2.target = "_blank"; a2.rel = "noopener";
+      const p1 = el("p"); p1.append(a1); const p2 = el("p"); p2.append(a2); m.append(p1, p2);
+    }
+    const map = $("map"); if (map) map.src = `https://maps.google.com/maps?q=${L.lat},${L.lng}&t=k&z=16&output=embed`;
 
-    C.INFOS.forEach(([ic, t, txt]) => { const x = el("div", "info"); x.append(el("div", "ic", ic), el("h3", null, t), el("p", null, txt)); $("infosList").append(x); });
-    C.CONSIGNES.forEach((t) => $("consignes").append(el("li", null, t)));
+    const il = $("infosList"); if (il) {
+      il.replaceChildren();
+      C.INFOS.forEach(([ic, t, txt]) => { const x = el("div", "info"); x.append(el("div", "ic", ic), el("h3", null, t), el("p", null, txt)); il.append(x); });
+    }
+    const c = $("consignes"); if (c) {
+      c.replaceChildren();
+      C.CONSIGNES.forEach((t) => c.append(el("li", null, t)));
+    }
   }
-
-  // ---------- Onglets ----------
-  document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
-    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
-    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", p.id === "p-" + b.dataset.tab));
-    history.replaceState(null, "", "#" + b.dataset.tab);
-  });
-  const h = location.hash.slice(1);
-  if (h) { const b = document.querySelector(`.tab[data-tab="${h}"]`); if (b) b.click(); }
 
   // ---------- Boucle ----------
   function render() { renderMe(); renderQui(); renderPlanning(); renderRamene(); }
@@ -364,7 +359,8 @@
     } catch (e) { toast(e.message); }
   }
 
-  $("demo").hidden = !DEMO;
+  const demo = $("demoBar");
+  if (demo) demo.hidden = !DEMO;
   renderStatic();
   render();
   refresh();
