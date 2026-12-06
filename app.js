@@ -359,10 +359,30 @@
     } catch (e) { toast(e.message); }
   }
 
+  // --- Initialiser les participants démo ---
+  async function initDemoParticipants() {
+    if (!DEMO) return;
+    const s = demo.get();
+    if (s.people.length === 0) {
+      // Pré-remplir avec les participants du groupe Messenger
+      s.people = [
+        { nom: "Alexis", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons" },
+        { nom: "Cécile", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"], couchages: 1, duvet: true, navette: false, boissons: "non", note: "Hôtesse" },
+        { nom: "Léonore", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+        { nom: "Paul", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null },
+        { nom: "Yohann", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places" },
+        { nom: "Hasnaa", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+        { nom: "Oriane", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      ];
+      demo.set(s);
+    }
+  }
+
   const demo = $("demoBar");
   if (demo) demo.hidden = !DEMO;
   renderStatic();
   render();
+  initDemoParticipants();
   refresh();
   setInterval(() => { if (!document.hidden && !document.activeElement.matches("input")) refresh(); }, 15000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

@@ -1,6 +1,6 @@
 // Service worker : met le site en cache pour un chargement rapide / hors ligne.
 // Les appels à Supabase ne sont jamais mis en cache.
-const CACHE = "nouvel-an-v4";
+const CACHE = "nouvel-an-v5";
 const FICHIERS = ["./", "index.html", "app.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
