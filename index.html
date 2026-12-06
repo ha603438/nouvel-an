@@ -153,7 +153,9 @@
     }
     .grid th.nm { text-align: left; }
     .grid td { text-align: center; padding: 0; }
-    .grid td.nm { text-align: left; font-weight: 600; padding: 6px 10px; white-space: nowrap; }
+    .grid td.nm { text-align: left; font-weight: 600; padding: 6px 10px; display: flex; align-items: center; gap: 10px; }
+    .grid td.nm .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); flex-shrink: 0; }
+    .grid td.nm .nameContainer { display: flex; align-items: center; gap: 6px; }
     .grid tr.mine td.nm { background: var(--sage-light); color: var(--sage); border-radius: 6px; }
     .cell {
       width: 100%;

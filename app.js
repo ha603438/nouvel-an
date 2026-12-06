@@ -168,12 +168,24 @@
     people.forEach((p) => {
       const mine = p.nom === me;
       const tr = el("tr", mine ? "mine" : "");
-      const nm = el("td", "nm", p.nom);
+      const nm = el("td", "nm");
+
+      // Ajouter la photo/avatar
+      const avatarImg = el("img");
+      avatarImg.src = getAvatarUrl(p.nom);
+      avatarImg.alt = p.nom;
+      avatarImg.className = "avatar";
+      nm.append(avatarImg);
+
+      // Ajouter le nom avec bouton supprimer si nécessaire
+      const nameSpan = el("div", "nameContainer");
+      nameSpan.append(document.createTextNode(p.nom));
       if (mine) {
         const x = el("button", "x", "✕"); x.title = "Retirer ma ligne";
         x.onclick = () => { if (window.confirm("Retirer " + p.nom + " de la liste ?")) act(() => api.delPerson(p.nom)); };
-        nm.append(" ", x);
+        nameSpan.append(" ", x);
       }
+      nm.append(nameSpan);
       tr.append(nm);
       const cell = (txt, cls, onClick, title) => {
         const td = el("td"); const b = el("button", "cell " + cls, txt);
@@ -359,27 +371,29 @@
   }
 
   // --- Initialiser les participants démo + car-sharing ---
+  const getAvatarUrl = (nom) => `https://ui-avatars.com/api/?name=${encodeURIComponent(nom)}&size=100&background=random&bold=true&rounded=true`;
+
   async function initDemoParticipants() {
     if (!DEMO) return;
     const defaultPeople = [
-      { nom: "Arnault Hance", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Organisateur", voiture: "car1", photo: "https://www.facebook.com/arnault.hance/picture?height=300&width=300" },
-      { nom: "Alexis Barlet", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons", voiture: "car1", photo: "https://www.facebook.com/alexis.barletttt/picture?height=300&width=300" },
-      { nom: "Bastien Danyach", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: "car1", photo: "https://www.facebook.com/bastien.danyach/picture?height=300&width=300" },
-      { nom: "Bastien Fabre", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/bastien.fabre.90/picture?height=300&width=300" },
-      { nom: "Boris Lautier", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/boris.lautier.5/picture?height=300&width=300" },
-      { nom: "Cécile Barlet", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"], couchages: 1, duvet: true, navette: false, boissons: "non", note: "Hôtesse", voiture: null, photo: "https://www.facebook.com/cecile.guerin.barlet/picture?height=300&width=300" },
-      { nom: "Emma Lge", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/emma.lagrange.7/picture?height=300&width=300" },
-      { nom: "Estelle Richard", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car2", photo: "https://www.facebook.com/estelle.richard/picture?height=300&width=300" },
-      { nom: "Gabriel Sablayrolles", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car3", photo: "https://www.facebook.com/gabriel.sablayrolles/picture?height=300&width=300" },
-      { nom: "Hasnaa Elalaoui", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car1", photo: "https://www.facebook.com/hasnaa.elalaoui/picture?height=300&width=300" },
-      { nom: "Hugo Andrieux", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car2", photo: "https://www.facebook.com/hugo.andrieux.12/picture?height=300&width=300" },
-      { nom: "Laurianne Mrc", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car3", photo: "https://www.facebook.com/laurianne.mercier.92/picture?height=300&width=300" },
-      { nom: "Léonore Jactel", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/leonor.tg/picture?height=300&width=300" },
-      { nom: "Oriane Airaudi", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car1", photo: "https://www.facebook.com/Oriane Airaudi/picture?height=300&width=300" },
-      { nom: "Paul Mazeau", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/paul.mazeau/picture?height=300&width=300" },
-      { nom: "Pierre-Antoine Boulat", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/pierreantoine.boulat/picture?height=300&width=300" },
-      { nom: "Vincent Gilles", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null, photo: "https://www.facebook.com/vincent.gilles.94/picture?height=300&width=300" },
-      { nom: "Yohann Biglia", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places", voiture: "car2", photo: "https://www.facebook.com/bigyohann/picture?height=300&width=300" },
+      { nom: "Arnault Hance", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Organisateur", voiture: "car1" },
+      { nom: "Alexis Barlet", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons", voiture: "car1" },
+      { nom: "Bastien Danyach", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
+      { nom: "Bastien Fabre", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Boris Lautier", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Cécile Barlet", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"], couchages: 1, duvet: true, navette: false, boissons: "non", note: "Hôtesse", voiture: null },
+      { nom: "Emma Lge", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Estelle Richard", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car2" },
+      { nom: "Gabriel Sablayrolles", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car3" },
+      { nom: "Hasnaa Elalaoui", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
+      { nom: "Hugo Andrieux", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car2" },
+      { nom: "Laurianne Mrc", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car3" },
+      { nom: "Léonore Jactel", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Oriane Airaudi", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
+      { nom: "Paul Mazeau", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Pierre-Antoine Boulat", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Vincent Gilles", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Yohann Biglia", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places", voiture: "car2" },
     ];
     const s = demo.get();
     // Toujours remplir avec la liste complète (réinitialisation)
