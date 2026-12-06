@@ -35,7 +35,7 @@
       return { people: p, items: i };
     },
     async addPerson(nom) {
-      const row = { nom, nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null };
+      const row = { nom, nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null };
       if (DEMO) { const s = demo.get(); if (!s.people.some((p) => p.nom === nom)) s.people.push(row); demo.set(s); return; }
       await req("participants", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(row) });
     },
@@ -148,7 +148,7 @@
     const th = el("thead"); const hr = el("tr");
     hr.append(el("th", "nm", ""));
     N.forEach((n) => hr.append(el("th", null, "🌙 " + court(n))));
-    ["👥", "🛏️", "🧸", "🚗", "🍷"].forEach((h) => hr.append(el("th", null, h)));
+    ["👥", "🛏️", "🧸", "🚗", "🍷", "🚗"].forEach((h) => hr.append(el("th", null, h)));
     th.append(hr); g.append(th);
 
     const tb = el("tbody");
@@ -189,6 +189,17 @@
       const bo = { a_payer: ["⏳", "topay"], paye: ["✅", "paid"], non: ["✖", ""] }[p.boissons];
       const next = { a_payer: "paye", paye: "non", non: "a_payer" }[p.boissons];
       tr.append(cell(bo[0], bo[1], () => act(() => api.patchPerson(p.nom, { boissons: next })), "Cagnotte : à payer → payé → non"));
+
+      // Colonne Voiture avec 3 boutons
+      const carCell = el("td", "carButtons");
+      const carNames = ["car1", "car2", "car3"];
+      carNames.forEach((carId) => {
+        const btn = el("button", p.voiture === carId ? "carBtn selected" : "carBtn", CARS[carId].nom.split(" ")[1]);
+        btn.disabled = !mine;
+        btn.onclick = () => act(() => api.patchPerson(p.nom, { voiture: p.voiture === carId ? null : carId }));
+        carCell.append(btn);
+      });
+      tr.append(carCell);
       tb.append(tr);
     });
     g.append(tb);
@@ -411,16 +422,26 @@
     // Afficher les voitures
     const grid = el("div", "carsGrid");
     Object.entries(CARS).forEach(([id, car]) => {
-      const passengersInCar = people.filter((p) => p.voiture === id).map((p) => p.nom);
-      const card = el("div", "carCard");
+      const passengersInCar = people.filter((p) => p.voiture === id);
+      const isFull = passengersInCar.length > 4;
+
+      const card = el("div", isFull ? "carCard full" : "carCard");
       card.append(el("h3", null, car.nom));
       card.append(el("p", "carMeta", "Conducteur: " + car.conducteur));
       card.append(el("p", "carMeta", "Départ: " + car.lieu_depart));
 
+      if (isFull) {
+        const alert = el("div", "overCapacity");
+        alert.append(el("span", null, "⚠️ Surcharge: " + passengersInCar.length + " pers. (max 4)"));
+        card.append(alert);
+      }
+
       const list = el("ul");
       if (passengersInCar.length) {
-        passengersInCar.forEach((nom) => {
-          const li = el("li"); li.append(nom === me ? el("strong", null, nom) : document.createTextNode(nom)); list.append(li);
+        passengersInCar.forEach((p) => {
+          const li = el("li");
+          li.append(p.nom === me ? el("strong", null, p.nom + (p.nb_personnes > 1 ? " ×" + p.nb_personnes : "")) : document.createTextNode(p.nom + (p.nb_personnes > 1 ? " ×" + p.nb_personnes : "")));
+          list.append(li);
         });
       } else {
         list.append(el("li", "none", "Aucun passager assigné"));

@@ -386,12 +386,60 @@
       padding: 20px;
       box-shadow: var(--shadow);
     }
+    .carCard.full {
+      border-color: #f08080;
+      background: #fff5f5;
+    }
     .carCard h3 { margin: 0 0 12px; font-size: 18px; color: var(--ink); }
     .carCard .carMeta { margin: 4px 0; font-size: 13px; color: var(--muted); }
     .carCard ul { list-style: none; padding: 0; margin: 12px 0 0; }
     .carCard li { padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
     .carCard li:last-child { border-bottom: none; }
     .carCard li.none { color: var(--muted); font-style: italic; }
+    .overCapacity {
+      background: #ffe0e0;
+      border: 1px solid #f08080;
+      color: #c41e3a;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 8px 0;
+    }
+
+    /* Boutons de voiture dans la grille */
+    .grid td.carButtons {
+      padding: 4px !important;
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .carBtn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 10px;
+      font-size: 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .carBtn:hover:not(:disabled) {
+      background: var(--sage-light);
+      border-color: var(--sage);
+    }
+    .carBtn.selected {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent-dark);
+    }
+    .carBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
     .carCard strong { color: var(--accent-dark); font-weight: 600; }
 
     @media (max-width: 768px) {
