@@ -288,38 +288,6 @@
   const actFreeIn = $("actFreeIn");
   if (actFreeIn) actFreeIn.onkeydown = (e) => { if (e.key === "Enter") addActivity(null, $("actFreeIn")); };
 
-  // ---------- Je ramène ----------
-  const CATS = Object.keys(C.APPORTS);
-  function renderRamene() {
-    const box = $("cats"); if (!box) return;
-    box.replaceChildren();
-    CATS.forEach((cat) => {
-      const seeds = C.APPORTS[cat].map((t) => itemFor({ cle: "apport:" + cat + ":" + t, type: "apport", categorie: cat, titre: t, seed: true }));
-      const custom = Object.values(items).filter((i) => i.type === "apport" && i.categorie === cat && !seeds.some((s) => s.cle === i.cle));
-      const c = el("div", "cat"); c.append(el("h3", null, cat));
-      [...seeds, ...custom].forEach((it) => {
-        const row = el("div", "item");
-        const l = el("div", "l", it.titre); l.append(whoChips(it.qui));
-        const right = el("div"); right.style.display = "flex"; right.style.alignItems = "center";
-        right.append(voteBtn(it, (on) => (on ? "✔ Je ramène" : "🎁 Je ramène"), "go"));
-        const x = delBtn(it); if (x) right.append(x);
-        row.append(l, right); c.append(row);
-      });
-      box.append(c);
-    });
-
-    // Cagnotte
-    const B = C.BOISSONS;
-    const part = people.filter((p) => p.boissons !== "non");
-    const nPart = part.reduce((s, p) => s + p.nb_personnes, 0);
-    const nPaye = part.filter((p) => p.boissons === "paye").reduce((s, p) => s + p.nb_personnes, 0);
-    const bp = $("bPrice"); if (bp) bp.textContent = B.montant + " €/pers.";
-    const bd = $("bDetail"); if (bd) bd.textContent = B.detail;
-    const bpa = $("bPaiement"); if (bpa) bpa.textContent = "Envoyer à Alexis par Wero ou virement. Puis clique sur ⏳ dans ta ligne (Qui vient) pour passer à ✅.";
-    const bba = $("bBar"); if (bba) bba.style.width = nPart ? (100 * nPaye / nPart) + "%" : "0";
-    const bs = $("bStatus"); if (bs) bs.textContent = nPart ? `${nPaye} / ${nPart} parts payées (${nPaye * B.montant} € sur ${nPart * B.montant} €)` : "Personne inscrit pour l'instant";
-  }
-
   // ---------- Infos (statique) ----------
   function renderStatic() {
     document.title = C.TITRE;
@@ -360,7 +328,7 @@
   }
 
   // ---------- Boucle ----------
-  function render() { renderMe(); renderQui(); renderCars(); renderPlanning(); renderRamene(); }
+  function render() { renderMe(); renderQui(); renderCars(); renderPlanning(); }
   async function refresh() {
     try {
       const s = await api.load();
@@ -394,11 +362,9 @@
       { nom: "Yohann", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places", voiture: "car2" },
     ];
     const s = demo.get();
-    // Toujours remplir si vide OU si pas assez de participants
-    if (s.people.length < 7) {
-      s.people = defaultPeople;
-      demo.set(s);
-    }
+    // Toujours remplir avec la liste complète (réinitialisation)
+    s.people = defaultPeople;
+    demo.set(s);
   }
 
   // ---------- Car-sharing ----------
