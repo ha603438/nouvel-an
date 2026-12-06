@@ -378,8 +378,8 @@
     }
   }
 
-  const demo = $("demoBar");
-  if (demoBar) demo.hidden = !DEMO;
+  const demoBar = $("demoBar");
+  if (demoBar) demoBar.hidden = !DEMO;
   renderStatic();
   render();
   initDemoParticipants();
