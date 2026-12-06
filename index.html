@@ -184,10 +184,19 @@
     .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); margin: 12px 0; }
 
     /* Planning */
+    .dayNav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px 0 24px;
+      padding: 12px;
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
     .days {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      display: block;
       margin: 20px 0;
     }
     .day {
@@ -196,7 +205,9 @@
       border-radius: 8px;
       padding: 20px;
       box-shadow: var(--shadow);
+      animation: fadeIn 0.3s;
     }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .day.nye { border-left: 4px solid var(--accent); background: #fffef9; }
     .day h3 {
       margin: 0 0 4px;
@@ -468,6 +479,11 @@
   <section id="planning">
     <div class="wrap">
       <h2>Planning</h2>
+      <div class="dayNav">
+        <button id="prevDay" class="btn sm light">← Jour précédent</button>
+        <span id="currentDay" style="font-weight: 600; color: var(--ink); margin: 0 16px;"></span>
+        <button id="nextDay" class="btn sm light">Jour suivant →</button>
+      </div>
       <div id="days"></div>
 
       <h3 style="margin-top:30px; font-size:20px; border-bottom:1px solid var(--line); padding-bottom:10px;">Idées d'activités</h3>

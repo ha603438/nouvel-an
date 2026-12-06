@@ -9,6 +9,7 @@
   let people = [];      // participants
   let items = {};       // cle -> item
   let me = localStorage.getItem("na-me") || "";
+  let currentDayIndex = 0;  // index du jour courant pour le planning
 
   // ---------- Dates ----------
   const d = (iso) => new Date(iso + "T12:00:00");
@@ -253,27 +254,32 @@
   }
   function renderPlanning() {
     const box = $("days"); if (!box) return;
+
+    // Afficher un seul jour
+    const j = JOURS[currentDayIndex];
     box.replaceChildren();
-    JOURS.forEach((j) => {
-      const day = el("div", "day" + (j.endsWith("12-31") ? " nye" : ""));
-      day.append(el("h3", null, long(j).replace(/^./, (c) => c.toUpperCase())));
-      const pres = people.filter((p) => p.nuits.includes(j)).reduce((s, p) => s + p.nb_personnes, 0);
-      day.append(el("div", "pres", C.NUITS.includes(j) ? "🌙 " + plur(pres, "personne") + " sur place" : "Jour du départ"));
-      C.REPAS[j].forEach((slot) => {
-        const it = itemFor({ cle: "repas:" + j + ":" + slot, type: "repas", jour: j, titre: slot, seed: true });
-        const s = el("div", "slot"); const top = el("div", "top");
-        top.append(el("span", "t", "🍽️ " + slot), voteBtn(it, (on) => (on ? "✔ Je m'en occupe" : "🙋 Je m'en occupe"), "go"));
-        s.append(top, whoChips(it.qui));
-        day.append(s);
-      });
-      const acts = activitesDe(j).sort((a, b) => b.qui.length - a.qui.length);
-      if (acts.length) { const a = el("div", "slot"); acts.forEach((it) => a.append(actRow(it))); day.append(a); }
-      const add = el("div", "add"); const inp = el("input"); inp.placeholder = "+ Activité ce jour-là"; inp.maxLength = 80;
-      const ok = el("button", "btn light sm", "OK");
-      ok.onclick = () => addActivity(j, inp); inp.onkeydown = (e) => { if (e.key === "Enter") addActivity(j, inp); };
-      add.append(inp, ok); day.append(add);
-      box.append(day);
+    const day = el("div", "day" + (j.endsWith("12-31") ? " nye" : ""));
+    day.append(el("h3", null, long(j).replace(/^./, (c) => c.toUpperCase())));
+    const pres = people.filter((p) => p.nuits.includes(j)).reduce((s, p) => s + p.nb_personnes, 0);
+    day.append(el("div", "pres", C.NUITS.includes(j) ? "🌙 " + plur(pres, "personne") + " sur place" : "Jour du départ"));
+    C.REPAS[j].forEach((slot) => {
+      const it = itemFor({ cle: "repas:" + j + ":" + slot, type: "repas", jour: j, titre: slot, seed: true });
+      const s = el("div", "slot"); const top = el("div", "top");
+      top.append(el("span", "t", "🍽️ " + slot), voteBtn(it, (on) => (on ? "✔ Je m'en occupe" : "🙋 Je m'en occupe"), "go"));
+      s.append(top, whoChips(it.qui));
+      day.append(s);
     });
+    const acts = activitesDe(j).sort((a, b) => b.qui.length - a.qui.length);
+    if (acts.length) { const a = el("div", "slot"); acts.forEach((it) => a.append(actRow(it))); day.append(a); }
+    const add = el("div", "add"); const inp = el("input"); inp.placeholder = "+ Activité ce jour-là"; inp.maxLength = 80;
+    const ok = el("button", "btn light sm", "OK");
+    ok.onclick = () => addActivity(j, inp); inp.onkeydown = (e) => { if (e.key === "Enter") addActivity(j, inp); };
+    add.append(inp, ok); day.append(add);
+    box.append(day);
+
+    // Mettre à jour le label du jour courant
+    const cd = $("currentDay");
+    if (cd) cd.textContent = long(j).replace(/^./, (c) => c.toUpperCase());
 
     // Activités libres
     const seeds = (C.ACTIVITES || []).map((t) => itemFor({ cle: "act::" + t, type: "activite", jour: null, titre: t, seed: true }));
@@ -283,6 +289,12 @@
     f.replaceChildren();
     all.forEach((it) => f.append(actRow(it)));
   }
+
+  // Navigation entre les jours
+  const prevDay = $("prevDay");
+  if (prevDay) prevDay.onclick = () => { if (currentDayIndex > 0) { currentDayIndex--; render(); } };
+  const nextDay = $("nextDay");
+  if (nextDay) nextDay.onclick = () => { if (currentDayIndex < JOURS.length - 1) { currentDayIndex++; render(); } };
   const actFreeOk = $("actFreeOk");
   if (actFreeOk) actFreeOk.onclick = () => addActivity(null, $("actFreeIn"));
   const actFreeIn = $("actFreeIn");
