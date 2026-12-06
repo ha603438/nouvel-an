@@ -363,13 +363,24 @@
   async function initDemoParticipants() {
     if (!DEMO) return;
     const defaultPeople = [
+      { nom: "Arnault", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Organisateur" },
       { nom: "Alexis", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons" },
+      { nom: "Bastien D", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null },
+      { nom: "Bastien F", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Boris", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
       { nom: "Cécile", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"], couchages: 1, duvet: true, navette: false, boissons: "non", note: "Hôtesse" },
-      { nom: "Léonore", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Paul", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null },
-      { nom: "Yohann", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places" },
+      { nom: "Emma", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Estelle", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Gabriel", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
       { nom: "Hasnaa", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Hugo", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Laurianne", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Léonore", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
       { nom: "Oriane", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Paul", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null },
+      { nom: "Pierre-Antoine", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Vincent", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
+      { nom: "Yohann", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places" },
     ];
     const s = demo.get();
     // Toujours remplir si vide OU si pas assez de participants
