@@ -349,7 +349,7 @@
   }
 
   // ---------- Boucle ----------
-  function render() { renderMe(); renderQui(); renderPlanning(); renderRamene(); }
+  function render() { renderMe(); renderQui(); renderCars(); renderPlanning(); renderRamene(); }
   async function refresh() {
     try {
       const s = await api.load();
@@ -359,28 +359,28 @@
     } catch (e) { toast(e.message); }
   }
 
-  // --- Initialiser les participants démo ---
+  // --- Initialiser les participants démo + car-sharing ---
   async function initDemoParticipants() {
     if (!DEMO) return;
     const defaultPeople = [
-      { nom: "Arnault", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Organisateur" },
-      { nom: "Alexis", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons" },
-      { nom: "Bastien D", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null },
-      { nom: "Bastien F", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Boris", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Cécile", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"], couchages: 1, duvet: true, navette: false, boissons: "non", note: "Hôtesse" },
-      { nom: "Emma", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Estelle", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Gabriel", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Hasnaa", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Hugo", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Laurianne", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Léonore", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Oriane", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Paul", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null },
-      { nom: "Pierre-Antoine", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Vincent", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null },
-      { nom: "Yohann", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places" },
+      { nom: "Arnault", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Organisateur", voiture: "car1" },
+      { nom: "Alexis", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons", voiture: "car1" },
+      { nom: "Bastien D", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
+      { nom: "Bastien F", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Boris", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Cécile", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"], couchages: 1, duvet: true, navette: false, boissons: "non", note: "Hôtesse", voiture: null },
+      { nom: "Emma", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Estelle", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car2" },
+      { nom: "Gabriel", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car3" },
+      { nom: "Hasnaa", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
+      { nom: "Hugo", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car2" },
+      { nom: "Laurianne", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car3" },
+      { nom: "Léonore", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Oriane", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
+      { nom: "Paul", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Pierre-Antoine", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Vincent", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
+      { nom: "Yohann", nb_personnes: 1, nuits: ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 1, duvet: false, navette: false, boissons: "a_payer", note: "Matelas 2 places", voiture: "car2" },
     ];
     const s = demo.get();
     // Toujours remplir si vide OU si pas assez de participants
@@ -388,6 +388,47 @@
       s.people = defaultPeople;
       demo.set(s);
     }
+  }
+
+  // ---------- Car-sharing ----------
+  const CARS = {
+    car1: { nom: "Voiture Bastien D", conducteur: "Bastien D", lieu_depart: "Nice", capacity: 4, passagers: [] },
+    car2: { nom: "Voiture Hugo", conducteur: "Hugo", lieu_depart: "Nice", capacity: 4, passagers: [] },
+    car3: { nom: "Voiture Laurianne", conducteur: "Laurianne", lieu_depart: "Nice", capacity: 4, passagers: [] },
+  };
+
+  function renderCars() {
+    const box = $("carsBox");
+    if (!box) return;
+    box.replaceChildren();
+
+    // Infos trajets
+    const info = el("div", "carsInfo");
+    info.append(el("p", null, "📍 Départ : Nice — Arrêt à Aix pour chercher Gabriel"));
+    info.append(el("p", null, "🚗 3 voitures organisées"));
+    box.append(info);
+
+    // Afficher les voitures
+    const grid = el("div", "carsGrid");
+    Object.entries(CARS).forEach(([id, car]) => {
+      const passengersInCar = people.filter((p) => p.voiture === id).map((p) => p.nom);
+      const card = el("div", "carCard");
+      card.append(el("h3", null, car.nom));
+      card.append(el("p", "carMeta", "Conducteur: " + car.conducteur));
+      card.append(el("p", "carMeta", "Départ: " + car.lieu_depart));
+
+      const list = el("ul");
+      if (passengersInCar.length) {
+        passengersInCar.forEach((nom) => {
+          const li = el("li"); li.append(nom === me ? el("strong", null, nom) : document.createTextNode(nom)); list.append(li);
+        });
+      } else {
+        list.append(el("li", "none", "Aucun passager assigné"));
+      }
+      card.append(list);
+      grid.append(card);
+    });
+    box.append(grid);
   }
 
   const demoBar = $("demoBar");
