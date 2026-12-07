@@ -486,5 +486,17 @@
   refresh();
   setInterval(() => { if (!document.hidden && !document.activeElement.matches("input")) refresh(); }, 15000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      reg.addEventListener("updatefound", () => {
+        const newWorker = reg.installing;
+        newWorker.addEventListener("statechange", () => {
+          if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+            toast("Mise à jour disponible. Refresh pour voir les changements.");
+            setTimeout(() => window.location.reload(), 2000);
+          }
+        });
+      });
+    }).catch(() => {});
+  }
 })();
