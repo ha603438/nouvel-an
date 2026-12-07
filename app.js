@@ -157,7 +157,7 @@
     const th = el("thead"); const hr = el("tr");
     hr.append(el("th", "nm", ""));
     N.forEach((n) => hr.append(el("th", null, "🌙 " + court(n))));
-    ["Matelas", "Duvet", "Boissons", "Voiture"].forEach((h) => hr.append(el("th", null, h)));
+    ["Matelas", "Duvet", "Virement boisson", "Voiture"].forEach((h) => hr.append(el("th", null, h)));
     th.append(hr); g.append(th);
 
     const tb = el("tbody");
