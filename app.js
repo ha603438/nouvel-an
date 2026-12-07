@@ -10,6 +10,7 @@
   let items = {};       // cle -> item
   let me = localStorage.getItem("na-me") || "";
   let currentDayIndex = 0;  // index du jour courant pour le planning
+  let extraCars = JSON.parse(localStorage.getItem("na-extraCars") || "{}");  // voitures créées par l'utilisateur
 
   // ---------- Dates ----------
   const d = (iso) => new Date(iso + "T12:00:00");
@@ -414,12 +415,14 @@
     const info = el("div", "carsInfo");
     info.append(el("p", null, "📍 Départ : Nice — Bastien, Hugo, Laurianne — Arrêt à Aix pour chercher Gabriel"));
     info.append(el("p", null, "📍 Départ : Lyon — Alexis (avec Cécile)"));
-    info.append(el("p", null, "🚗 4 voitures organisées"));
+    const totalCars = Object.keys(CARS).length + Object.keys(extraCars).length;
+    info.append(el("p", null, "🚗 " + totalCars + " voiture" + (totalCars > 1 ? "s" : "") + " organisée" + (totalCars > 1 ? "s" : "")));
     box.append(info);
 
     // Afficher les voitures
     const grid = el("div", "carsGrid");
-    Object.entries(CARS).forEach(([id, car]) => {
+    const allCars = { ...CARS, ...extraCars };
+    Object.entries(allCars).forEach(([id, car]) => {
       const passengersInCar = people.filter((p) => p.voiture === id);
       const isFull = passengersInCar.length > 4;
 
@@ -448,6 +451,31 @@
       grid.append(card);
     });
     box.append(grid);
+
+    // Formulaire pour ajouter une voiture
+    const addCarDiv = el("div", "addCarForm");
+    addCarDiv.append(el("h3", null, "➕ Ajouter une voiture"));
+    const form = el("div", "add");
+    const nomInput = el("input"); nomInput.placeholder = "Nom de la voiture"; nomInput.id = "carNomInput";
+    const condInput = el("input"); condInput.placeholder = "Conducteur"; condInput.id = "carCondInput";
+    const lieuInput = el("input"); lieuInput.placeholder = "Lieu de départ"; lieuInput.id = "carLieuInput";
+    const addBtn = el("button", "btn primary sm"); addBtn.textContent = "Ajouter"; addBtn.type = "button";
+    addBtn.onclick = () => {
+      const nom = nomInput.value.trim();
+      const cond = condInput.value.trim();
+      const lieu = lieuInput.value.trim();
+      if (!nom || !cond || !lieu) { toast("Remplis tous les champs"); return; }
+      const id = "extra_" + uid();
+      extraCars[id] = { nom, conducteur: cond, lieu_depart: lieu, capacity: 4, passagers: [] };
+      localStorage.setItem("na-extraCars", JSON.stringify(extraCars));
+      nomInput.value = ""; condInput.value = ""; lieuInput.value = "";
+      toast("Voiture ajoutée ! 🚗");
+      render();
+    };
+    form.append(nomInput, condInput, lieuInput);
+    addCarDiv.append(form);
+    addCarDiv.append(addBtn);
+    box.append(addCarDiv);
   }
 
   const demoBar = $("demoBar");
