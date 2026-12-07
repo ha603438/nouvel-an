@@ -402,7 +402,7 @@
     car1: { nom: "Voiture Bastien D", conducteur: "Bastien D", lieu_depart: "Nice", capacity: 4, passagers: [] },
     car2: { nom: "Voiture Hugo", conducteur: "Hugo", lieu_depart: "Nice", capacity: 4, passagers: [] },
     car3: { nom: "Voiture Laurianne", conducteur: "Laurianne", lieu_depart: "Nice", capacity: 4, passagers: [] },
-    car4: { nom: "Voiture Cécile", conducteur: "Cécile", lieu_depart: "Lyon", capacity: 4, passagers: [] },
+    car4: { nom: "Voiture Alexis", conducteur: "Alexis", lieu_depart: "Lyon", capacity: 4, passagers: [] },
   };
 
   function renderCars() {
@@ -413,7 +413,7 @@
     // Infos trajets
     const info = el("div", "carsInfo");
     info.append(el("p", null, "📍 Départ : Nice — Bastien, Hugo, Laurianne — Arrêt à Aix pour chercher Gabriel"));
-    info.append(el("p", null, "📍 Départ : Lyon — Cécile (avec Alexis)"));
+    info.append(el("p", null, "📍 Départ : Lyon — Alexis (avec Cécile)"));
     info.append(el("p", null, "🚗 4 voitures organisées"));
     box.append(info);
 
