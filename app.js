@@ -207,9 +207,9 @@
       const next = { a_payer: "paye", paye: "non", non: "a_payer" }[p.boissons];
       tr.append(cell(bo[0], bo[1], () => act(() => api.patchPerson(p.nom, { boissons: next })), "Cagnotte : à payer → payé → non"));
 
-      // Colonne Voiture avec 3 boutons
+      // Colonne Voiture avec 4 boutons
       const carCell = el("td", "carButtons");
-      const carNames = ["car1", "car2", "car3"];
+      const carNames = ["car1", "car2", "car3", "car4"];
       carNames.forEach((carId) => {
         const btn = el("button", p.voiture === carId ? "carBtn selected" : "carBtn", CARS[carId].nom.split(" ")[1]);
         btn.disabled = !mine;
@@ -373,7 +373,7 @@
     if (!DEMO) return;
     const defaultPeople = [
       { nom: "Arnault Hance", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Organisateur", voiture: "car1" },
-      { nom: "Alexis Barlet", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons", voiture: "car1" },
+      { nom: "Alexis Barlet", nb_personnes: 1, nuits: ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: "Responsable sélection des boissons", voiture: "car4" },
       { nom: "Bastien Danyach", nb_personnes: 1, nuits: ["2026-12-31", "2027-01-01", "2027-01-02"], couchages: 0, duvet: true, navette: false, boissons: "a_payer", note: null, voiture: "car1" },
       { nom: "Bastien Fabre", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
       { nom: "Boris Lautier", nb_personnes: 1, nuits: [], couchages: 0, duvet: false, navette: false, boissons: "a_payer", note: null, voiture: null },
@@ -401,7 +401,8 @@
   const CARS = {
     car1: { nom: "Voiture Bastien D", conducteur: "Bastien D", lieu_depart: "Nice", capacity: 4, passagers: [] },
     car2: { nom: "Voiture Hugo", conducteur: "Hugo", lieu_depart: "Nice", capacity: 4, passagers: [] },
-    car3: { nom: "Voiture Cécile", conducteur: "Cécile", lieu_depart: "Lyon", capacity: 4, passagers: [] },
+    car3: { nom: "Voiture Laurianne", conducteur: "Laurianne", lieu_depart: "Nice", capacity: 4, passagers: [] },
+    car4: { nom: "Voiture Cécile", conducteur: "Cécile", lieu_depart: "Lyon", capacity: 4, passagers: [] },
   };
 
   function renderCars() {
@@ -411,9 +412,9 @@
 
     // Infos trajets
     const info = el("div", "carsInfo");
-    info.append(el("p", null, "📍 Départ : Nice — Arrêt à Aix pour chercher Gabriel"));
-    info.append(el("p", null, "📍 Départ : Lyon — Alexis et Cécile (Voiture Cécile)"));
-    info.append(el("p", null, "🚗 3 voitures organisées"));
+    info.append(el("p", null, "📍 Départ : Nice — Bastien, Hugo, Laurianne — Arrêt à Aix pour chercher Gabriel"));
+    info.append(el("p", null, "📍 Départ : Lyon — Cécile (avec Alexis)"));
+    info.append(el("p", null, "🚗 4 voitures organisées"));
     box.append(info);
 
     // Afficher les voitures
