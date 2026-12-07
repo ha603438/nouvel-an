@@ -157,13 +157,13 @@
     const th = el("thead"); const hr = el("tr");
     hr.append(el("th", "nm", ""));
     N.forEach((n) => hr.append(el("th", null, "🌙 " + court(n))));
-    ["👥", "🛏️", "🧸", "🚗", "🍷", "🚗"].forEach((h) => hr.append(el("th", null, h)));
+    ["Matelas", "Duvet", "Boissons", "Voiture"].forEach((h) => hr.append(el("th", null, h)));
     th.append(hr); g.append(th);
 
     const tb = el("tbody");
     if (!people.length) {
       const tr = el("tr"); const td = el("td", "nm", "Personne encore — sois le premier en choisissant « Nouveau nom » 👆");
-      td.colSpan = N.length + 6; tr.append(td); tb.append(tr);
+      td.colSpan = N.length + 5; tr.append(td); tb.append(tr);
     }
     people.forEach((p) => {
       const mine = p.nom === me;
@@ -199,14 +199,10 @@
           act(() => api.patchPerson(p.nom, { nuits }));
         }, "Nuit du " + long(n)));
       });
-      tr.append(cell(p.nb_personnes > 1 ? "×" + p.nb_personnes : "1", p.nb_personnes > 1 ? "opt yes" : "",
-        () => act(() => api.patchPerson(p.nom, { nb_personnes: p.nb_personnes >= 6 ? 1 : p.nb_personnes + 1 })), "Nombre de personnes"));
       tr.append(cell(p.couchages ? p.couchages + " pl." : "", p.couchages ? "opt yes" : "",
         () => act(() => api.patchPerson(p.nom, { couchages: (p.couchages + 1) % 5 })), "Places de matelas"));
-      tr.append(cell(p.duvet ? "🧸" : "", p.duvet ? "opt yes" : "",
+      tr.append(cell(p.duvet ? "✓" : "", p.duvet ? "opt yes" : "",
         () => act(() => api.patchPerson(p.nom, { duvet: !p.duvet })), "Duvet personnel"));
-      tr.append(cell(p.navette ? "🚗" : "", p.navette ? "warn yes" : "",
-        () => act(() => api.patchPerson(p.nom, { navette: !p.navette })), "Besoin de navette"));
       const bo = { a_payer: ["⏳", "topay"], paye: ["✅", "paid"], non: ["✖", ""] }[p.boissons];
       const next = { a_payer: "paye", paye: "non", non: "a_payer" }[p.boissons];
       tr.append(cell(bo[0], bo[1], () => act(() => api.patchPerson(p.nom, { boissons: next })), "Cagnotte : à payer → payé → non"));
@@ -405,7 +401,7 @@
   const CARS = {
     car1: { nom: "Voiture Bastien D", conducteur: "Bastien D", lieu_depart: "Nice", capacity: 4, passagers: [] },
     car2: { nom: "Voiture Hugo", conducteur: "Hugo", lieu_depart: "Nice", capacity: 4, passagers: [] },
-    car3: { nom: "Voiture Laurianne", conducteur: "Laurianne", lieu_depart: "Nice", capacity: 4, passagers: [] },
+    car3: { nom: "Voiture Cécile", conducteur: "Cécile", lieu_depart: "Lyon", capacity: 4, passagers: [] },
   };
 
   function renderCars() {
@@ -416,6 +412,7 @@
     // Infos trajets
     const info = el("div", "carsInfo");
     info.append(el("p", null, "📍 Départ : Nice — Arrêt à Aix pour chercher Gabriel"));
+    info.append(el("p", null, "📍 Départ : Lyon — Alexis et Cécile (Voiture Cécile)"));
     info.append(el("p", null, "🚗 3 voitures organisées"));
     box.append(info);
 
